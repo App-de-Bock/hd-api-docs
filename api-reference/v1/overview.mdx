@@ -43,6 +43,10 @@ Both are required for all v1 endpoints.
   v1 uses `DD-MMM-YY` date format (e.g., `"15-Jan-90"`). v2 uses ISO 8601 `YYYY-MM-DD` format.
 </Note>
 
+### Supported Range
+
+v1 accepts the same birth dates as v2: 1700-01-01 through 2099-12-31, as entered, before timezone conversion. A date outside the range returns `400` with `errorCode: INVALID_BIRTHDATE` and the message "birthdate must be between 1700-01-01 and 2099-12-31". See [Supported Range](/api-reference/v2/overview#supported-range).
+
 ## Response Format
 
 v1 returns chart data as a flat JSON object without a response envelope. Field names use `snake_case`:

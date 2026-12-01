@@ -83,6 +83,10 @@
           {
             "group": "Migration",
             "pages": ["migration/v1-to-v2"]
+          },
+          {
+            "group": "Changelog",
+            "pages": ["changelog"]
           }
         ]
       },

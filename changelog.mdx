@@ -1,0 +1,18 @@
+---
+title: "Changelog"
+description: "Changes to the Human Design API, newest first."
+---
+
+<Update label="Calculation engine release" tags={["Breaking change"]}>
+  ## Supported Range for birth dates
+
+  **Breaking change.** Chart requests now only accept birth dates from 1700-01-01 through 2099-12-31, both included. Before this release there was no limit.
+
+  - The check uses the local birth date as you send it, before timezone conversion.
+  - It applies to every chart and visual chart endpoint on v1 and v2.
+  - A date outside the range returns `400` with `errorCode: INVALID_BIRTHDATE` and the message "birthdate must be between 1700-01-01 and 2099-12-31".
+
+  **What to do:** if your app accepts birth dates from users, validate them against the same range before you call the API, or handle `INVALID_BIRTHDATE` and show your users a clear message. Requests for dates inside the range work as before.
+
+  This release also moves chart calculations to a new astronomical engine. See [Supported Range](/api-reference/v2/overview#supported-range) and [Error Codes](/api-reference/error-codes).
+</Update>

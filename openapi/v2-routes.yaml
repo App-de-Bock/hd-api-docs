@@ -59,7 +59,10 @@ components:
         birthdate:
           type: string
           pattern: '^\d{4}-\d{2}-\d{2}$'
-          description: Date of birth in YYYY-MM-DD format
+          description: |
+            Local date of birth in YYYY-MM-DD format, as entered (before timezone
+            conversion). Supported Range: 1700-01-01 through 2099-12-31. A date
+            outside it returns 400 `INVALID_BIRTHDATE`.
           example: "1990-01-15"
         birthtime:
           type: string
@@ -84,7 +87,10 @@ components:
         birthdate:
           type: string
           pattern: '^\d{4}-\d{2}-\d{2}$'
-          description: Date of birth in YYYY-MM-DD format
+          description: |
+            Local date of birth in YYYY-MM-DD format, as entered (before timezone
+            conversion). Supported Range: 1700-01-01 through 2099-12-31. A date
+            outside it returns 400 `INVALID_BIRTHDATE`.
           example: "1990-01-15"
         birthtime:
           type: string
