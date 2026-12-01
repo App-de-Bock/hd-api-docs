@@ -41,11 +41,28 @@ All endpoints accept `application/json` with:
 
 | Field | Type | Format | Example |
 | --- | --- | --- | --- |
-| `birthdate` | string | `YYYY-MM-DD` | `"1990-01-15"` |
+| `birthdate` | string | `YYYY-MM-DD`, 1700-01-01 through 2099-12-31 ([Supported Range](#supported-range)) | `"1990-01-15"` |
 | `birthtime` | string | `HH:MM` (24h) | `"14:30"` |
 | `location` | string | City, Country (4-200 chars) | `"Amsterdam, The Netherlands"` |
 
 The coordinates endpoint replaces `location` with `lat` (number, -90 to 90) and `lng` (number, -180 to 180).
+
+## Supported Range
+
+The API accepts birth dates from **1700-01-01 through 2099-12-31**, both included. The check uses the local birth date as you send it, before any timezone conversion, so a birth on 2099-12-31 is accepted in every timezone.
+
+A date outside the range returns `400` with `errorCode: INVALID_BIRTHDATE` and the message "birthdate must be between 1700-01-01 and 2099-12-31". The range applies to every chart and visual chart endpoint, on v1 and v2.
+
+```json
+{
+  "timestamp": "2026-03-24T12:00:01.000Z",
+  "success": false,
+  "message": "birthdate must be between 1700-01-01 and 2099-12-31",
+  "errorCode": "INVALID_BIRTHDATE",
+  "type": "",
+  "data": null
+}
+```
 
 ## Content Type
 

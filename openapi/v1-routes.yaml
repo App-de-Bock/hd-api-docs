@@ -45,7 +45,11 @@ components:
       properties:
         birthdate:
           type: string
-          description: Date of birth in a valid format
+          description: |
+            Local date of birth in a valid format, as entered (before timezone
+            conversion). Supported Range: 1700-01-01 through 2099-12-31. A date
+            outside it returns 400 with the message
+            "birthdate must be between 1700-01-01 and 2099-12-31".
           example: "01-Jan-1990"
         birthtime:
           type: string
@@ -323,7 +327,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/BodygraphResponse"
         "400":
-          description: Invalid input — birthdate, birthtime, or location is malformed
+          description: Invalid input. The birthdate, birthtime or location is malformed, or the birthdate is outside the Supported Range (1700-01-01 through 2099-12-31).
           content:
             application/json:
               schema:
@@ -386,7 +390,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/SimpleBodygraphResponse"
         "400":
-          description: Invalid input — birthdate, birthtime, or location is malformed
+          description: Invalid input. The birthdate, birthtime or location is malformed, or the birthdate is outside the Supported Range (1700-01-01 through 2099-12-31).
           content:
             application/json:
               schema:

@@ -45,7 +45,7 @@ Always use the `errorCode` field for programmatic error handling. The `message` 
 
 | Error Code | HTTP Status | Description | Action |
 | --- | --- | --- | --- |
-| `INVALID_BIRTHDATE` | 400 | Birthdate is missing or not in `YYYY-MM-DD` format | Use ISO 8601 format: `"1990-01-15"` |
+| `INVALID_BIRTHDATE` | 400 | Birthdate is missing, not in `YYYY-MM-DD` format, or outside the [Supported Range](/api-reference/v2/overview#supported-range) (1700-01-01 through 2099-12-31). Out of range, the message is "birthdate must be between 1700-01-01 and 2099-12-31" | Use ISO 8601 format: `"1990-01-15"`, with a date inside the Supported Range |
 | `INVALID_BIRTHTIME` | 400 | Birthtime is missing or not in `HH:MM` format | Use 24-hour format: `"14:30"` |
 | `INVALID_LOCATION` | 400 | Location is empty or shorter than 4 characters | Provide a valid location: `"Amsterdam, The Netherlands"` |
 | `INVALID_LATITUDE` | 400 | Latitude is missing, not a number, or outside -90 to 90 | Provide a valid latitude: `52.3676` |

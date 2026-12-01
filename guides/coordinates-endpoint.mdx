@@ -28,7 +28,7 @@ curl -X POST https://api.humandesignapi.nl/v2/charts/coordinates \
 
 | Field | Type | Constraints | Example |
 | --- | --- | --- | --- |
-| `birthdate` | string | `YYYY-MM-DD` | `"1990-01-15"` |
+| `birthdate` | string | `YYYY-MM-DD`, 1700-01-01 through 2099-12-31 ([Supported Range](/api-reference/v2/overview#supported-range)) | `"1990-01-15"` |
 | `birthtime` | string | `HH:MM` (24h) | `"14:30"` |
 | `lat` | number | -90 to 90 | `52.3676` |
 | `lng` | number | -180 to 180 | `4.9041` |
