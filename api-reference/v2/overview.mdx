@@ -64,6 +64,25 @@ A date outside the range returns `400` with `errorCode: INVALID_BIRTHDATE` and t
 }
 ```
 
+## OpenAPI Spec
+
+The Public Spec is the OpenAPI 3.0 description of the v2 endpoints, served as JSON:
+
+```
+https://api.humandesignapi.nl/v2/openapi.json
+```
+
+It needs no API key. This API reference is built from the same file.
+
+### Spec version policy
+
+The Public Spec carries a Spec version in `info.version`, separate from the API's `/v2` path.
+
+- **No breaking changes in v2.** Changes within v2 only add to the Spec.
+- **The minor version rises on additive changes**, such as a new endpoint, a new optional field or a new error code.
+- **Tolerate unknown `errorCode` values.** A new error code can appear in a minor release, so treat a code your client does not know as a generic error instead of failing.
+- **Re-import the Spec when the [changelog](/changelog) announces a new Spec version.**
+
 ## Content Type
 
 ```

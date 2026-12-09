@@ -3,6 +3,22 @@ title: "Changelog"
 description: "Changes to the Human Design API, newest first."
 ---
 
+<Update label="Spec version 2.1.0" tags={["OpenAPI"]}>
+  ## Public Spec published
+
+  The OpenAPI description of the v2 API is now published at a stable URL:
+
+  ```
+  https://api.humandesignapi.nl/v2/openapi.json
+  ```
+
+  - It covers every v2 endpoint you call with your own key, including Visual Charts (`POST /v2/visual-charts` and `POST /v2/visual-charts/coordinates`).
+  - It starts at Spec version 2.1.0 (`info.version`).
+  - This API reference is now built from the same file, so the two always match.
+
+  **What to do:** import the Spec into your client generator or agent framework, and re-import it when this changelog announces a new Spec version. See [Spec version policy](/api-reference/v2/overview#spec-version-policy).
+</Update>
+
 <Update label="Calculation engine release" tags={["Breaking change"]}>
   ## Supported Range for birth dates
 
