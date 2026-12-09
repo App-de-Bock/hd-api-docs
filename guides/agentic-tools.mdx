@@ -3,15 +3,32 @@ title: "Using with AI Agents & LLMs"
 description: "Integrate the Human Design API with AI agents, LLMs, and no-code tools."
 ---
 
-The Human Design API is designed for programmatic consumption: structured JSON, machine-readable error codes, a consistent response envelope, and a comprehensive OpenAPI spec. This makes it straightforward to integrate as a tool for AI agents and LLM workflows.
+The Human Design API is designed for programmatic consumption: structured JSON, machine-readable error codes, a consistent response envelope, and a published OpenAPI spec. This makes it straightforward to integrate as a tool for AI agents and LLM workflows.
 
 ## Why This API Works Well with AI
 
 - **Consistent structure** — every response has the same envelope (`success`, `errorCode`, `data`)
 - **Machine-readable errors** — agents can branch on `errorCode` without parsing text
 - **camelCase fields** — no special casing surprises for JSON parsers
-- **OpenAPI spec** — import directly into tool-building frameworks
+- **OpenAPI spec**: [download it](#openapi-spec) and import it directly into tool-building frameworks
 - **Deterministic** — same birth data always produces the same chart
+
+## OpenAPI Spec
+
+The Public Spec describes every v2 endpoint you call with your own key, in OpenAPI 3.0 JSON:
+
+```
+https://api.humandesignapi.nl/v2/openapi.json
+```
+
+It needs no API key. Download it and import it into your framework or client generator. For example, to generate a typed TypeScript client:
+
+```bash
+curl -o human-design-api.json https://api.humandesignapi.nl/v2/openapi.json
+npx openapi-typescript human-design-api.json -o human-design-api.d.ts
+```
+
+The Spec has its own version (`info.version`). Re-import it when the [changelog](/changelog) announces a new Spec version. See [Spec version policy](/api-reference/v2/overview#spec-version-policy).
 
 ## llms.txt
 

@@ -54,7 +54,7 @@
       }
     ]
   },
-  "openapi": ["/openapi/v2-routes.yaml", "/openapi/v1-routes.yaml"],
+  "openapi": ["https://api.humandesignapi.nl/v2/openapi.json", "/openapi/v1-routes.yaml"],
   "navigation": {
     "tabs": [
       {
@@ -95,7 +95,7 @@
         "groups": [
           {
             "group": "v2 Endpoints (Recommended)",
-            "openapi": "/openapi/v2-routes.yaml",
+            "openapi": "https://api.humandesignapi.nl/v2/openapi.json",
             "pages": [
               "api-reference/v2/overview",
               "POST /charts",
